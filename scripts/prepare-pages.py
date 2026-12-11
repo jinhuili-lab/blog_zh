@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'out'
-base = '/ReadingRecord'
+base = '/blog_zh'
 
 names = [p.name for p in (root / 'public').iterdir() if not p.name.startswith('_')]
 pattern = re.compile(
@@ -19,7 +19,7 @@ pattern = re.compile(
 )
 
 # Also prefix raw Notion page-ID links (32-char hex, e.g. /339bb804...) \
-# so they resolve under the /ReadingRecord subpath on GitHub Pages.
+# so they resolve under the /blog_zh subpath on GitHub Pages.
 page_pattern = re.compile(
     r"""(?<=["'\`(=])/[0-9a-f]{32}(?=[/"'\`)?#\s])"""
 )
@@ -30,7 +30,7 @@ for f in out.rglob('*'):
         s = f.read_text()
         t, n_assets = pattern.subn(lambda m: base + m.group(0), s)
         # Prefix raw Notion page-ID links too, so gallery cards stay under
-        # the /ReadingRecord project-site subpath on GitHub Pages.
+        # the /blog_zh project-site subpath on GitHub Pages.
         t, n_pages = page_pattern.subn(lambda m: base + m.group(0), t)
         if t != s:
             f.write_text(t)
@@ -43,7 +43,7 @@ for f in out.rglob('*'):
 # as a tiny static page containing its Notion image blocks.
 photo_page = out / 'photo.html'
 album_links = re.findall(
-    r'<a\b(?=[^>]*\bclass="[^"]*\bnotion-collection-card\b)[^>]*\bhref="/ReadingRecord/([0-9a-f]{32})"[^>]*>(.*?)</a>',
+    r'<a\b(?=[^>]*\bclass="[^"]*\bnotion-collection-card\b)[^>]*\bhref="/blog_zh/([0-9a-f]{32})"[^>]*>(.*?)</a>',
     photo_page.read_text() if photo_page.exists() else '',
     re.I | re.S,
 )
@@ -85,7 +85,7 @@ for page_id, card_html in album_links:
 header{{max-width:1100px;margin:auto;padding:24px 20px}}a{{color:#ddd}}h1{{font-size:1.6rem;margin:0 0 8px}}
 main{{max-width:1100px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}}
 figure{{margin:0;background:#222;border-radius:8px;overflow:hidden}}img{{display:block;width:100%;height:auto}}.empty{{grid-column:1/-1;color:#aaa}}
-</style></head><body><header><a href="/ReadingRecord/photo">← 返回相册</a><h1>{escape(title)}</h1><div>{len(image_urls)} 张照片</div></header><main>{images}</main></body></html>'''
+</style></head><body><header><a href="/blog_zh/photo">← 返回相册</a><h1>{escape(title)}</h1><div>{len(image_urls)} 张照片</div></header><main>{images}</main></body></html>'''
     album_dir = out / page_id
     album_dir.mkdir(parents=True, exist_ok=True)
     (album_dir / 'index.html').write_text(album_html)

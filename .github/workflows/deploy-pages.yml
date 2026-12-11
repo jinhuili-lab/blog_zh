@@ -30,9 +30,9 @@ jobs:
         run: yarn install --frozen-lockfile
       - name: Static export
         env:
-          NEXT_PUBLIC_BASE_PATH: /ReadingRecord
-          NEXT_PUBLIC_DEPLOYMENT_URL: https://jinhuili-lab.github.io/ReadingRecord
-          NEXT_PUBLIC_LINK: https://jinhuili-lab.github.io/ReadingRecord
+          NEXT_PUBLIC_BASE_PATH: /blog_zh
+          NEXT_PUBLIC_DEPLOYMENT_URL: https://jinhuili-lab.github.io/blog_zh
+          NEXT_PUBLIC_LINK: https://jinhuili-lab.github.io/blog_zh
           NEXT_PUBLIC_THEME: hexo
           NEXT_PUBLIC_ENABLE_RSS: "true"
           NEXT_PUBLIC_POST_DISABLE_GALLERY_CLICK: "true"
