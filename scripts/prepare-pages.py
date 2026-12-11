@@ -103,6 +103,25 @@ for f in out.rglob('*'):
             redacted += n
 
 (out / '.nojekyll').touch()
+
+# Rewrite robots.txt deterministically. The in-app generateRobotsTxt() races
+# with next export and can leave a stale copy (e.g. pointing at the old
+# /ReadingRecord site). Since this repo always deploys to /blog_zh, write it
+# here from a single source of truth.
+site_link = 'https://jinhuili-lab.github.io' + base
+(out / 'robots.txt').write_text(
+    '\n'
+    '# *\n'
+    'User-agent: *\n'
+    'Allow: /\n'
+    '\n'
+    '# Host\n'
+    'Host: ' + site_link + '\n'
+    '\n'
+    '# Sitemaps\n'
+    'Sitemap: ' + site_link + '/sitemap.xml\n'
+    '\n'
+)
 print(json.dumps({'modified_references': modified_references, 'redacted': redacted,
                   'albums_written': albums_written,
                   'html_files': len(list(out.rglob('*.html')))}, indent=2))
