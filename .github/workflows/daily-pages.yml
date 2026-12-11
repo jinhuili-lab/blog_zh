@@ -1,4 +1,4 @@
-name: Daily ReadingRecord Pages build
+name: Daily blog_zh Pages build
 
 # Daily rebuild of the Notion content into GitHub Pages.
 #
@@ -20,4 +20,4 @@ permissions:
 
 jobs:
   build:
-    uses: jinhuili-lab/ReadingRecord/.github/workflows/deploy-pages.yml@pages
+    uses: jinhuili-lab/blog_zh/.github/workflows/deploy-pages.yml@pages
