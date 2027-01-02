@@ -1,0 +1,11 @@
+
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://jinhuili-lab.github.io/blog_zh
+
+# Sitemaps
+Sitemap: https://jinhuili-lab.github.io/blog_zh/sitemap.xml
+
